@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pass-xkcd - generate xkcd-style passphrases and insert into pass
+# pass-xkcd - A pass extension to generate xkcd-style passphrases
 
 set -euo pipefail
 
@@ -39,7 +39,7 @@ _yesno() {
 
 cmd_xkcd_version() {
 	cat <<-_EOF
-		$PROGRAM $COMMAND $VERSION
+		$PROGRAM $COMMAND $VERSION - A pass extension to generate xkcd-style passphrases
 	_EOF
 }
 
