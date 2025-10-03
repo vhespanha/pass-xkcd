@@ -98,14 +98,14 @@ cmd_xkcd() {
 		return 1
 	fi
 
-	# helper to pick a random word, using awk to be portable
+	# helper to pick a random word
 	pick_word() {
-		awk 'BEGIN { srand() }
-		{
-			if (rand() < 1/NR) chosen = $0
-			}
-	END { if(length(chosen)) print chosen }' "$tmpfile"
-}
+		local r
+		r=$(od -An -N4 -tu4 /dev/urandom | tr -d ' ')
+		r=$((10#$r))   # force decimal interpretation
+		local n=$(( (r % count) + 1 ))
+		sed -n "${n}p" "$tmpfile"
+	}
 
 	# generate until accepted
 	local phrase words i word
