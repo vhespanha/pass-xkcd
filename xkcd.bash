@@ -11,6 +11,15 @@ SEPARATOR=" "
 QUIET=0
 FORCE=0
 
+PREFIX="${PASSWORD_STORE_DIR:-$HOME/.password-store}"
+
+check_sneaky_paths() {
+	local path
+	for path in "$@"; do
+		[[ $path =~ /\.\.$ || $path =~ ^\.\./ || $path =~ /\.\./ || $path =~ ^\.\.$ ]] && die "Error: You've attempted to pass a sneaky path to pass. Go home."
+	done
+}
+
 join_by() {
 	# join_by <sep> <item1> <item2> ...
 	local sep=$1
@@ -65,17 +74,20 @@ cmd_xkcd_usage() {
 _insert() {
 	# _insert <phrase> <pass-name> [...]
 	local phrase="$1"; shift
-	local pass_args=()
-
-	if [[ ${FORCE:-0} -eq 1 ]]; then
-		pass_args+=("-f")
-	fi
-
 	# feed pass insert with the passphrase twice for confirmation
-	printf '%s\n%s\n' "$phrase" "$phrase" | pass insert "${pass_args[@]}" "$@"
+	printf '%s\n%s\n' "$phrase" "$phrase" | pass insert "$@"
 }
 
 cmd_xkcd() {
+	local pass_name="$@"
+
+	# check if we're overwriting a password
+	if [[ $FORCE -eq 0 && -e "$PREFIX/$pass_name.gpg" ]]; then
+		if ! _yesno "An entry already exists for $pass_name. Overwrite it?"; then
+			exit 1
+		fi
+	fi
+
 	local DICT="/usr/share/dict/words"
 	local tmpfile
 	tmpfile="$(mktemp 2>/dev/null)" || tmpfile="/tmp/pass-xkcd.$RANDOM.$$"
@@ -130,8 +142,7 @@ cmd_xkcd() {
 		fi
 	done
 
-	# cascade remaining CLI args as the pass name (not just $1)
-	_insert "$phrase" "$@"
+	_insert "$phrase" "$pass_name"
 }
 
 GETOPT=${GETOPT:-getopt}
