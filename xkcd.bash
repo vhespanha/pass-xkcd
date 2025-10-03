@@ -71,7 +71,7 @@ _insert() {
 		pass_args+=("-f")
 	fi
 
-	# feed pass insert with the password twice for confirmation
+	# feed pass insert with the passphrase twice for confirmation
 	printf '%s\n%s\n' "$phrase" "$phrase" | pass insert "${pass_args[@]}" "$@"
 }
 
@@ -86,8 +86,8 @@ cmd_xkcd() {
 		return 1
 	fi
 
-	# build a filtered dictionary: words 4–10 chars, lowercase a-z only
-	awk 'length($0) >= 4 && length($0) <= 10 && $0 ~ /^[a-z]+$/' "$DICT" > "$tmpfile"
+	# build a filtered dictionary: words 4–8 chars, lowercase a-z only
+	awk 'length($0) >= 4 && length($0) <= 8 && $0 ~ /^[a-z]+$/' "$DICT" > "$tmpfile"
 
 	local count
 	count=$(wc -l < "$tmpfile")
@@ -120,7 +120,7 @@ cmd_xkcd() {
 		phrase="$(join_by "$SEPARATOR" "${words[@]}")"
 
 		if [[ ${QUIET:-0} -eq 0 ]]; then
-			printf '\033[1mThe generated password for \033[4m%s\033[24m is:\033[0m\n\033[1m\033[93m%s\033[0m\n' "$*" "$phrase"
+			printf '\033[1mThe generated passphrase for \033[4m%s\033[24m is:\033[0m\n\033[1m\033[93m%s\033[0m\n' "$*" "$phrase"
 			if _yesno "Are you sure you want to proceed with this passphrase?"; then
 				break
 			fi
