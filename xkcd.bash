@@ -75,7 +75,7 @@ _insert() {
 	# _insert <phrase> <pass-name> [...]
 	local phrase="$1"; shift
 	# feed pass insert with the passphrase twice for confirmation
-	printf '%s\n%s\n' "$phrase" "$phrase" | pass insert "$@"
+	printf '%s\n%s\n' "$phrase" "$phrase" | pass insert -e "$@"
 }
 
 cmd_xkcd() {
