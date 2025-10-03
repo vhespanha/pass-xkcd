@@ -8,6 +8,7 @@ memorable password.
 
 Passphrases with random words have incredible entropy and instead are very easy
 to remember, to put it in [xkcd](https://xkcd.com)'s words:
+
 [![xkcd comic](https://imgs.xkcd.com/comics/password_strength.png)](https://xkcd.com/936/)
 
 ## Usage
