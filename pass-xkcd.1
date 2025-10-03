@@ -1,0 +1,76 @@
+.TH PASS-XKCD 1 "October 02, 2025" "Memorable passphrase generator for pass"
+.SH NAME
+pass-xkcd \- A pass extension to generate xkcd-style passphrases
+
+.SH SYNOPSIS
+.B pass xkcd
+[\fIOPTIONS\fR] \fIPASS-NAME\fR
+
+.SH DESCRIPTION
+\fBpass-xkcd\fR is an extension command for \fBpass(1)\fR that generates
+xkcd-style passphrases using words randomly selected from
+\fI/usr/share/dict/words\fR. The generated passphrase is then inserted into
+the password store under the specified \fIPASS-NAME\fR.
+
+By default, the script builds a filtered dictionary of words (length 4–10
+characters, lowercase alphabetic only), picks a sequence of random words,
+joins them with a configurable separator, and asks the user for confirmation
+before storing.
+
+.SH OPTIONS
+.TP
+.BR \-l ", " \-\-length " " \fIN\fR
+Number of words in the passphrase (range: 1–10, default: 4).
+.TP
+.BR \-s ", " \-\-separator " " \fISEP\fR
+String used to separate words (default: space).
+.TP
+.BR \-f ", " \-\-force
+Overwrite an existing password entry without prompting.
+.TP
+.BR \-q ", " \-\-quiet
+Do not ask for confirmation before inserting the phrase.
+.TP
+.BR \-h ", " \-\-help
+Show usage information and exit.
+.TP
+.BR \-v ", " \-\-version
+Show version information and exit.
+
+.SH ARGUMENTS
+.TP
+.I PASS-NAME
+The entry name under which the generated passphrase will be stored in
+the password store. This is required.
+
+.SH FILES
+.TP
+.I /usr/share/dict/words
+System dictionary file used as the source of candidate words.
+
+.SH EXAMPLES
+.TP
+Generate a 4-word passphrase with default settings
+.RS
+.EX
+$ pass xkcd email/gmail
+.EE
+.RE
+
+.TP
+Generate an 8-word passphrase using dashes as separators:
+.RS
+.EX
+$ pass xkcd -l 8 -s "-" work/vpn
+.EE
+.RE
+
+.SH AUTHOR
+.B pass-xkcd
+was written by
+.MT mail@vhespanha.dev
+Vinicius Hespanha
+.ME .
+
+.SH SEE ALSO
+.BR pass (1)
