@@ -13,6 +13,11 @@ FORCE=0
 
 PREFIX="${PASSWORD_STORE_DIR:-$HOME/.password-store}"
 
+die() {
+	echo "$@" >&2
+	exit 1
+}
+
 check_sneaky_paths() {
 	local path
 	for path in "$@"; do
